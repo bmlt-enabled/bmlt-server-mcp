@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- `php artisan mcp:stats`: summarise the `/mcp` access log without needing `jq`.
+  Buckets clients into assistant (real AI user agents), generic (unlabelled
+  HTTP clients — apps/harvesters) and bot (self-identifying crawlers/monitors),
+  then reports traffic by type, JSON-RPC methods, tools called, top clients and
+  IPs by tool call, and genuine assistant usage per day. Options: `--days`,
+  `--since`/`--until`, `--limit`, `--all` (include bots), `--json` (for cron /
+  email), `--path`. See `docs/operations.md`.
+
 ## [0.3.0] - 2026-05-18
 
 ### Added

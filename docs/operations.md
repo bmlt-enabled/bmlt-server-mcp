@@ -24,9 +24,41 @@ tail -f storage/logs/mcp-$(date +%Y-%m-%d).log | grep '"tools/call"'
 
 ## Usage summaries
 
-Each line is JSON-LD-ish at the end of the Monolog prefix; the grep
-one-liners below avoid needing `jq` but `jq` versions are also shown for
-richer queries.
+### `php artisan mcp:stats` (start here)
+
+The quickest way to answer "who is actually using this?" — it reads the daily
+`mcp-*.log` files, filters out the registry/monitor bot noise, and prints a
+rollup. No `jq` required (handy on shared hosts that lack it).
+
+```bash
+php artisan mcp:stats              # last 30 days
+php artisan mcp:stats --days=7
+php artisan mcp:stats --since=2026-10-01 --until=2026-10-31
+php artisan mcp:stats --all        # include bots in the client/IP tables
+php artisan mcp:stats --json       # machine-readable, for a cron/email digest
+```
+
+It buckets every client into one of three types:
+
+- **assistant** — known AI user agents (`Claude-User`, `ChatGPT-User`, …):
+  genuine human-driven use.
+- **generic** — unlabelled HTTP clients (`python-requests`, `python-httpx`,
+  `node`, …): real integrations *or* bulk harvesters, the interesting unknowns.
+- **bot** — self-identifying crawlers, probes and liveness monitors (their UA
+  carries a `(+contact)` tag or a probe/monitor keyword). These connect and
+  enumerate but rarely call a tool; they're excluded from the client/IP tables
+  unless you pass `--all`.
+
+The report covers traffic by type, JSON-RPC method mix, tools called, the top
+clients and source IPs by *tool call* (not just pings), and genuine assistant
+tool calls per day. A weekly `--json` run from cron makes a lightweight usage
+digest you can mail yourself.
+
+### Raw grep one-liners
+
+If you'd rather slice the logs by hand, each line is JSON at the end of the
+Monolog prefix; the grep one-liners below avoid needing `jq`, but `jq` versions
+are also shown for richer queries.
 
 ### Top clients (User-Agent)
 
