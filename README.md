@@ -8,7 +8,7 @@ MCP is an open protocol, so any compatible client works: **Claude** (Code, Deskt
 
 Unlike the [npm `bmlt-mcp-server`](https://www.npmjs.com/package/bmlt-mcp-server) (stdio-only, runs as a local subprocess), this server speaks MCP over HTTP and is meant to be **hosted once** and consumed remotely.
 
-Built on **Laravel + PHP 8.2+** using the official [`laravel/mcp`](https://github.com/laravel/mcp) package.
+Built on **Laravel + PHP 8.3+** using the official [`laravel/mcp`](https://github.com/laravel/mcp) package.
 
 A live deployment runs at <https://mcp.bmlt.app/> (landing page) with a tools reference at <https://mcp.bmlt.app/reference>.
 

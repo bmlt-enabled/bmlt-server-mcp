@@ -2,11 +2,12 @@
 
 namespace App\Console\Commands;
 
+use App\Http\Middleware\LogMcpRequests;
 use Carbon\CarbonImmutable;
 use Illuminate\Console\Command;
 
 /**
- * Summarise the /mcp access log written by {@see \App\Http\Middleware\LogMcpRequests}.
+ * Summarise the /mcp access log written by {@see LogMcpRequests}.
  *
  * The raw logs are mostly noise: MCP registry crawlers, "scoring" services and
  * liveness monitors that connect but never call a tool. This command separates
